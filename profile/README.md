@@ -8,14 +8,16 @@ Go, SPA и индексируемый сайт, мобильное прилож�
 
 > Open project templates and a development standard by stit. One project is one folder with a root
 > `CLAUDE.md`; strategy and design come first; Claude Code works in every repository through its
-> own skills and gates; project experience flows back into the templates, each with its own
-> version and roadmap. These repositories are a read-only mirror of our private Gitea; the docs
-> are in Russian. Work in progress.
+> own skills and gates. You take a template once and grow it as your own, while project
+> experience flows back into the templates, each with its own version and roadmap. These
+> repositories are a read-only mirror of our private Gitea; the docs are in Russian. Work in
+> progress.
 
 ## Подход
 
-- **Сначала проект продуман, потом код.** Бизнес, рынок, гипотезы, продукт, домены и сервисы,
-  инфраструктура, интерфейсы и экраны, FSD-карта и дизайн проектируются в репозитории стратегии.
+- **Сначала проект продуман, потом код.** Бизнес, рынок, гипотезы, процессы, продукт, домены и
+  сервисы, инфраструктура, интерфейсы и экраны, FSD-карта и дизайн проектируются в репозитории
+  стратегии.
   Это источник истины: репозитории кода читают его, а не придумывают своё.
 - **Проект — одна папка.** Все репозитории проекта лежат в одной папке, а в её корне — `CLAUDE.md`,
   карта проекта: что где лежит, как проект развивается, как в нём работать. Работа ведётся из
@@ -25,10 +27,12 @@ Go, SPA и индексируемый сайт, мобильное прилож�
   правит файлы в обход.
 - **Система улучшает себя.** Опыт проектов возвращается в шаблоны и в сам стандарт: где скилл
   повёл не туда или процесс помешал, агент записывает это в бэклог шаблона, взятые записи
-  становятся пунктами его роадмапа, сделанное выходит новой версией, и форки подтягивают её
-  обновлением. У каждого шаблона — своя версия и роадмап.
-- **Берите и владейте.** Шаблоны открыты под Apache-2.0: форк становится вашим проектом, а
-  `/de-template` убирает из него шаблонную мету.
+  становятся пунктами его роадмапа, а сделанное выходит новой версией. У каждого шаблона — своя
+  версия и роадмап.
+- **Берите один раз и растите под себя.** Шаблон — направление и фундамент, а не зависимость: форк
+  становится вашим проектом, вы растёте вместе с ним и выковываете его под свои задачи.
+  `/de-template` убирает из форка шаблонную мету, а из новых версий шаблона вы забираете только то,
+  что нужно. Шаблоны открыты под Apache-2.0.
 
 ## Статус
 
@@ -53,8 +57,8 @@ k3s на своих серверах, и для готового кластер�
    в [`project-root.md`](https://github.com/stit-core/project-infra-template-compose/blob/main/docs/reference/project-root.md).
 2. **Сначала стратегия и проектирование.** Форкните [business-strategy-template](https://github.com/stit-core/business-strategy-template)
    в `<org>/strategy`, склонируйте в папку проекта и продумайте в нём весь проект до кода: бизнес,
-   рынок, гипотезы, продукт, домены и сервисы, инфраструктуру, интерфейсы и экраны, FSD-карту,
-   дизайн. Это источник истины для остальных репозиториев — они его читают.
+   рынок, гипотезы, процессы, продукт, домены и сервисы, инфраструктуру, интерфейсы и экраны,
+   FSD-карту, дизайн. Это источник истины для остальных репозиториев — они его читают.
 3. **Структура репозиториев.** Решите, какие репозитории нужны проекту: инфра, бэкенд, фронтенд,
    сайт, бот, мобилка. Карта всех репозиториев и контракты между ними —
    в [`ecosystem.md`](https://github.com/stit-core/project-infra-template-compose/blob/main/docs/reference/ecosystem.md).
@@ -92,7 +96,7 @@ claude                                                   # «начнём со �
 | Репозиторий | Папка в проекте | Что это |
 |---|---|---|
 | **Стратегия и проектирование** | | |
-| [business-strategy-template](https://github.com/stit-core/business-strategy-template) | `strategy/` | Бизнес, рынок и стейкхолдеры → SWOT → карта гипотез → продукт: домены и сервисы, интерфейсы и экраны, FSD-карта, сайт, дизайн; ИТ-периметр бизнеса |
+| [business-strategy-template](https://github.com/stit-core/business-strategy-template) | `strategy/` | Бизнес, рынок и стейкхолдеры → SWOT → карта гипотез → карта процесса-опыта → продукт: домены и сервисы, интерфейсы и экраны, FSD-карта, сайт, дизайн; ИТ-периметр бизнеса |
 | **Инфраструктура** | | |
 | [project-infra-template-compose](https://github.com/stit-core/project-infra-template-compose) | `infra/` | VPS одним docker-compose стеком, выкатка, программы сквозных задач; канон экосистемы и корня проекта |
 | **Код** | | |
@@ -131,7 +135,7 @@ claude                                                   # «начнём со �
 Go — версию берите из `require` в `go.mod`:
 
 ```bash
-go mod edit -replace git.stit.tech/stit-core/golibinfra=github.com/stit-core/golibinfra@v1.6.0
+go mod edit -replace git.stit.tech/stit-core/golibinfra=github.com/stit-core/golibinfra@v1.9.0
 go mod tidy
 ```
 
