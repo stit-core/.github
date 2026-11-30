@@ -11,8 +11,9 @@
 > order from the product and the mockup to domains, services and code; Claude Code works in every
 > repository through its own skills and gates. You take a template once and grow it as your own,
 > while project experience flows back into the templates, each with its own version and roadmap.
-> These repositories are a read-only mirror of our private Gitea; the docs are in Russian. Work in
-> progress.
+> Our own app on this standard, [stit-core-app](https://github.com/stit-core-app), is one workspace
+> for the maps of stit methods; it is in design. These repositories are a read-only mirror of our
+> private Gitea; the docs are in Russian. Work in progress.
 
 ## Подход
 
@@ -120,6 +121,12 @@ claude        # /init-root: карта, организация, профили, 
 | [pylibinfra](https://github.com/stit-core/pylibinfra) | — | Инфраструктурные Python-киты на dishka с OpenTelemetry, включая Telegram-бот |
 
 Как форкнуть и запустить конкретный шаблон, написано в его README.
+
+## stit-core-app
+
+По этому стандарту мы делаем своё приложение — [stit-core-app](https://github.com/stit-core-app):
+один кабинет для карт и анализов методов stit — Карты процесса-опыта, Карты реализации историй,
+Карты гипотез и LinkedSWOT. Сейчас оно проектируется в своей стратегии, кода пока нет.
 
 ## Давайте развивать вместе
 
