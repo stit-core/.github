@@ -1,24 +1,26 @@
 # stit-core
 
 Открытые шаблоны и стандарт разработки stit: как вести продукт от стратегии до кода и выкатки
-вместе с Claude Code. Здесь стратегия бизнеса и проектирование продукта, инфраструктура, бэкенд на
-Go, SPA и индексируемый сайт, мобильное приложение, Telegram-бот и библиотеки к ним. В каждом
-шаблоне — готовая обвязка: стандарты, скиллы для Claude Code, тесты, гейты и релиз. Вы пишете
-домены, а не каркас.
+вместе с Claude Code. Здесь корень проекта, стратегия бизнеса и проектирование продукта,
+инфраструктура, бэкенд на Go, SPA и индексируемый сайт, мобильное приложение, Telegram-бот и
+библиотеки к ним. В каждом шаблоне — готовая обвязка: стандарты, скиллы для Claude Code, тесты,
+гейты и релиз. Вы пишете домены, а не каркас.
 
-> Open project templates and a development standard by stit. One project is one folder with a root
-> `CLAUDE.md`; strategy and design come first; Claude Code works in every repository through its
-> own skills and gates. You take a template once and grow it as your own, while project
-> experience flows back into the templates, each with its own version and roadmap. These
-> repositories are a read-only mirror of our private Gitea; the docs are in Russian. Work in
+> Open project templates and a development standard by stit. One project is one folder, started
+> from the root template, with a root `CLAUDE.md`; strategy and design come first, in a recommended
+> order from the product and the mockup to domains, services and code; Claude Code works in every
+> repository through its own skills and gates. You take a template once and grow it as your own,
+> while project experience flows back into the templates, each with its own version and roadmap.
+> These repositories are a read-only mirror of our private Gitea; the docs are in Russian. Work in
 > progress.
 
 ## Подход
 
-- **Сначала проект продуман, потом код.** Бизнес, рынок, гипотезы, процессы, продукт, домены и
-  сервисы, инфраструктура, интерфейсы и экраны, FSD-карта и дизайн проектируются в репозитории
-  стратегии.
-  Это источник истины: репозитории кода читают его, а не придумывают своё.
+- **Сначала проект продуман, потом код.** В репозитории стратегии по порядку проектируются продукт
+  и дизайн-система, интерфейс по карте реализации историй, экраны и макет, FSD-карта, домены,
+  сервисы и инфраструктура; бизнес, рынок, гипотезы и процессы — до продукта, по желанию. Порядок —
+  рекомендация: начать можно с любого места. Это источник истины: репозитории кода читают его, а
+  не придумывают своё.
 - **Проект — одна папка.** Все репозитории проекта лежат в одной папке, а в её корне — `CLAUDE.md`,
   карта проекта: что где лежит, как проект развивается, как в нём работать. Работа ведётся из
   корня одной сессией Claude Code.
@@ -50,20 +52,27 @@ k3s на своих серверах, и для готового кластер�
 форки шаблонов, а в её корне — `CLAUDE.md`, карта проекта, по которой Claude Code ведёт всю работу.
 Правильный путь такой:
 
-1. **Папка проекта.** Заведите корень проекта `~/git/<org>/`. Это небольшой репозиторий
-   `<org>/project`: `CLAUDE.md` — карта проекта (что где лежит, как проект развивается, как в нём
-   работать), `.claude/settings.json` — общие запреты для сессии, `local/` — локальные черновики,
-   выгрузки и логи, которые не хранятся в git. Устройство и образцы файлов —
-   в [`project-root.md`](https://github.com/stit-core/project-infra-template-compose/blob/main/docs/reference/project-root.md).
-2. **Сначала стратегия и проектирование.** Форкните [business-strategy-template](https://github.com/stit-core/business-strategy-template)
-   в `<org>/strategy`, склонируйте в папку проекта и продумайте в нём весь проект до кода: бизнес,
-   рынок, гипотезы, процессы, продукт, домены и сервисы, инфраструктуру, интерфейсы и экраны,
-   FSD-карту, дизайн. Это источник истины для остальных репозиториев — они его читают.
+1. **Папка проекта.** Заведите корень проекта `~/git/<org>/` из шаблона корня `harness-template` —
+   «Use this template» или копией шаблона. Это небольшой репозиторий `<org>/harness`: `CLAUDE.md` —
+   карта проекта (что где лежит, как проект развивается, как в нём работать), `.claude/settings.json`
+   — общие запреты для сессии, скиллы `/init-root` (завести корень, организацию, профили и форки
+   шаблонов) и `/root-status` (срез по всем репозиториям), `local/` — локальные черновики, выгрузки
+   и логи, которые не хранятся в git. Push в шаблон закрыт — у корня и у каждого форка:
+   `git remote set-url --push template no_push`. Устройство и образцы файлов — в
+   [`project-root.md`](https://github.com/stit-core/project-infra-template-compose/blob/main/docs/reference/project-root.md).
+2. **Сначала стратегия и проектирование.** Склонируйте [business-strategy-template](https://github.com/stit-core/business-strategy-template)
+   с историей в папку `strategy/` проекта: её репозиторий — `<org>/strategy`, remote `template` —
+   шаблон, новые версии которого приходят слиянием его тега. Продумайте в ней проект до кода по
+   порядку: материалы заказчика и, по желанию, бизнес, рынок, гипотезы и процессы → продукт и
+   набросок дизайн-системы → интерфейс по карте реализации историй → экраны и макет (у сайта —
+   страницы и облик) → FSD-карта → домены, сервисы и инфраструктура. Это источник истины для
+   остальных репозиториев — они его читают.
 3. **Структура репозиториев.** Решите, какие репозитории нужны проекту: инфра, бэкенд, фронтенд,
    сайт, бот, мобилка. Карта всех репозиториев и контракты между ними —
    в [`ecosystem.md`](https://github.com/stit-core/project-infra-template-compose/blob/main/docs/reference/ecosystem.md).
-4. **Реализация.** Форкните нужные шаблоны в свою организацию, склонируйте форки в папку проекта и
-   впишите их в корневой `CLAUDE.md`.
+4. **Реализация.** Форкните нужные шаблоны кода в свою организацию — как в README каждого,
+   склонируйте форки в папку проекта и впишите их в корневой `CLAUDE.md`; по шагам ведёт
+   `/init-root`.
 5. **Работа — из корня проекта.** Запускайте `claude` в `~/git/<org>/`, а не в отдельном
    репозитории. Корневой `CLAUDE.md` ведёт сессию по всем репозиториям, а в каждом из них она
    работает его скиллами: в стратегии — `/entrypoint` и скиллами слоёв, в инфре — `/init-project`,
@@ -72,9 +81,9 @@ k3s на своих серверах, и для готового кластер�
    сам откроет нужный репозиторий.
 
 ```
-~/git/<org>/                       корень проекта (<org>/project) — отсюда ведётся вся работа
+~/git/<org>/                       корень проекта из harness-template — отсюда ведётся вся работа
 ├─ CLAUDE.md                       карта проекта: что где, как он развивается, как работать
-├─ .claude/settings.json           общие запреты для сессии
+├─ .claude/                        общие запреты сессии, скиллы /init-root и /root-status
 ├─ local/                          локальные черновики, выгрузки, логи — не в git
 ├─ strategy/                       стратегия и проектирование — первым; остальные его читают
 ├─ infra/                          серверы, выкатка, программы сквозных задач
@@ -85,18 +94,19 @@ k3s на своих серверах, и для готового кластер�
 Начало нового проекта (`acme` — ваша организация):
 
 ```bash
-mkdir -p ~/git/acme/local && cd ~/git/acme && git init   # корень проекта
-# CLAUDE.md, .claude/settings.json, .gitignore — по образцам из project-root.md
-git clone git@github.com:acme/strategy.git              # ваш форк business-strategy-template
-claude                                                   # «начнём со стратегии»
+git clone --no-tags -o template https://github.com/stit-core/harness-template.git ~/git/acme
+cd ~/git/acme && git remote set-url --push template no_push   # корень проекта; в шаблон не пушат
+claude        # /init-root: карта, организация, профили, strategy/ — клон шаблона с историей
 ```
 
 ## Шаблоны
 
 | Репозиторий | Папка в проекте | Что это |
 |---|---|---|
+| **Корень проекта** | | |
+| `harness-template` | `~/git/<org>/` | Корень проекта: карта `CLAUDE.md`, общие запреты для сессии, скиллы `/init-root` и `/root-status`; отсюда ведётся вся работа |
 | **Стратегия и проектирование** | | |
-| [business-strategy-template](https://github.com/stit-core/business-strategy-template) | `strategy/` | Бизнес, рынок и стейкхолдеры → SWOT → карта гипотез → карта процесса-опыта → продукт: домены и сервисы, интерфейсы и экраны, FSD-карта, сайт, дизайн; ИТ-периметр бизнеса |
+| [business-strategy-template](https://github.com/stit-core/business-strategy-template) | `strategy/` | Бизнес, рынок и стейкхолдеры → SWOT → карта гипотез → карта процесса-опыта — по желанию; продукт и дизайн-система → интерфейс по карте реализации историй → экраны или страницы сайта → макет → FSD-карта → домены и сервисы; ИТ-периметр бизнеса |
 | **Инфраструктура** | | |
 | [project-infra-template-compose](https://github.com/stit-core/project-infra-template-compose) | `infra/` | VPS одним docker-compose стеком, выкатка, программы сквозных задач; канон экосистемы и корня проекта |
 | **Код** | | |
