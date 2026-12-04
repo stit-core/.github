@@ -1,18 +1,18 @@
 # stit-core
 
 Открытые шаблоны и стандарт разработки stit: как вести продукт от стратегии до кода и выкатки
-вместе с Claude Code. Здесь корень проекта, стратегия бизнеса и проектирование продукта,
-инфраструктура, бэкенд на Go, SPA и индексируемый сайт, мобильное приложение, Telegram-бот и
-библиотеки к ним. В каждом шаблоне — готовая обвязка: стандарты, скиллы для Claude Code, тесты,
-гейты и релиз. Вы пишете домены, а не каркас.
+вместе с ИИ-агентами (Claude Code, Codex, Antigravity). Здесь корень проекта, стратегия бизнеса и
+проектирование продукта, инфраструктура, бэкенд на Go, SPA и индексируемый сайт, мобильное
+приложение, Telegram-бот и библиотеки к ним. В каждом шаблоне — готовая обвязка: стандарты, скиллы,
+тесты, гейты и релиз. Вы пишете домены, а не каркас.
 
 > Open project templates and a development standard by stit. One project is one folder, started
-> from the root template, with a root `CLAUDE.md`; strategy and design come first, in a recommended
-> order from the product and the mockup to domains, services and code; Claude Code works in every
+> from the root template, with a root `CLAUDE.md` / `AGENTS.md`; strategy and design come first, in a recommended
+> order from the product and the mockup to domains, services and code; agents (Claude Code, Codex, Antigravity) work in every
 > repository through its own skills and gates. You take a template once and grow it as your own,
 > while project experience flows back into the templates, each with its own version and roadmap.
 > Our own app on this standard, [stit-core-app](https://github.com/stit-core-app), is one workspace
-> for the maps of stit methods; it is in design. These repositories are a read-only mirror of our
+> for the maps of stit methods; its first method (Experience Process Mapping / XPM) is live (`v0.1.6`). These repositories are a read-only mirror of our
 > private Gitea; the docs are in Russian. Work in progress.
 
 ## Подход
@@ -22,10 +22,10 @@
   сервисы и инфраструктура; бизнес, рынок, гипотезы и процессы — до продукта, по желанию. Порядок —
   рекомендация: начать можно с любого места. Это источник истины: репозитории кода читают его, а
   не придумывают своё.
-- **Проект — одна папка.** Все репозитории проекта лежат в одной папке, а в её корне — `CLAUDE.md`,
-  карта проекта: что где лежит, как проект развивается, как в нём работать. Работа ведётся из
-  корня одной сессией Claude Code.
-- **Работа — через скиллы.** У каждого репозитория свои скиллы Claude Code: входы, проектирование
+- **Проект — одна папка.** Все репозитории проекта лежат в одной папке, а в её корне — `CLAUDE.md`
+  (и симлинк `AGENTS.md`), карта проекта: что где лежит, как проект развивается, как в нём работать.
+  Работа ведётся из корня одной сессией агента (Claude Code, Codex или Antigravity).
+- **Работа — через скиллы.** У каждого репозитория свои скиллы: входы, проектирование
   слоёв, аудиты, планы, заготовки кода, релиз. Агент работает ими и гейтами репозитория, а не
   правит файлы в обход.
 - **Система улучшает себя.** Опыт проектов возвращается в шаблоны и в сам стандарт: где скилл
@@ -57,8 +57,9 @@ k3s на своих серверах, и для готового кластер�
    «Use this template» или копией шаблона. Это небольшой репозиторий `<org>/harness`: `CLAUDE.md` —
    карта проекта (что где лежит, как проект развивается, как в нём работать), `.claude/settings.json`
    — общие запреты для сессии, скиллы `/init-root` (завести корень, организацию, профили и форки
-   шаблонов) и `/root-status` (срез по всем репозиториям), `local/` — локальные черновики, выгрузки
-   и логи, которые не хранятся в git. Push в шаблон закрыт — у корня и у каждого форка:
+   шаблонов), `/root-status` (срез по всем репозиториям) и `/plan-fact` (сроки задач: план и факт),
+   `local/` — локальные черновики, выгрузки и логи, которые не хранятся в git. Push в шаблон закрыт —
+   у корня и у каждого форка:
    `git remote set-url --push template no_push`. Устройство и образцы файлов — в
    [`project-root.md`](https://github.com/stit-core/project-infra-template-compose/blob/main/docs/reference/project-root.md).
 2. **Сначала стратегия и проектирование.** Склонируйте [business-strategy-template](https://github.com/stit-core/business-strategy-template)
@@ -83,8 +84,8 @@ k3s на своих серверах, и для готового кластер�
 
 ```
 ~/git/<org>/                       корень проекта из harness-template — отсюда ведётся вся работа
-├─ CLAUDE.md                       карта проекта: что где, как он развивается, как работать
-├─ .claude/                        общие запреты сессии, скиллы /init-root и /root-status
+├─ CLAUDE.md · AGENTS.md           карта проекта: что где, как он развивается, как работать
+├─ .claude/ · .agents/             общие запреты сессии, скиллы /init-root, /root-status, /plan-fact
 ├─ local/                          локальные черновики, выгрузки, логи — не в git
 ├─ strategy/                       стратегия и проектирование — первым; остальные его читают
 ├─ infra/                          серверы, выкатка, программы сквозных задач
@@ -105,7 +106,7 @@ claude        # /init-root: карта, организация, профили, 
 | Репозиторий | Папка в проекте | Что это |
 |---|---|---|
 | **Корень проекта** | | |
-| `harness-template` | `~/git/<org>/` | Корень проекта: карта `CLAUDE.md`, общие запреты для сессии, скиллы `/init-root` и `/root-status`; отсюда ведётся вся работа |
+| `harness-template` | `~/git/<org>/` | Корень проекта: карта `CLAUDE.md`, общие запреты для сессии, скиллы `/init-root`, `/root-status` и `/plan-fact`; отсюда ведётся вся работа |
 | **Стратегия и проектирование** | | |
 | [business-strategy-template](https://github.com/stit-core/business-strategy-template) | `strategy/` | Бизнес, рынок и стейкхолдеры → SWOT → Карта гипотез → Карта процесса-опыта — по желанию; продукт и дизайн-система → интерфейс по Карте реализации историй → экраны или страницы сайта → макет → FSD-карта → домены и сервисы; ИТ-периметр бизнеса |
 | **Инфраструктура** | | |
@@ -126,7 +127,8 @@ claude        # /init-root: карта, организация, профили, 
 
 По этому стандарту мы делаем своё приложение — [stit-core-app](https://github.com/stit-core-app):
 один кабинет для карт и анализов методов stit — Карты процесса-опыта, Карты реализации историй,
-Карты гипотез и LinkedSWOT. Сейчас оно проектируется в своей стратегии, кода пока нет.
+Карты гипотез и LinkedSWOT. Первый метод — Карта процесса-опыта — уже выпущен (кабинет, бэкенд,
+локальная и серверная инфра, встроенные примеры); остальные методы добавляются по его образцу.
 
 ## Давайте развивать вместе
 
